@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Search - AI-Powered Semantic Intelligence</title>
+    <!-- Modern Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+    <!-- Modern Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">✦</span>
+                    <span class="logo-text">AURA<span class="logo-highlight">SEARCH</span></span>
+                </div>
+                <div class="system-status">
+                    <span class="status-indicator online"></span>
+                    <span class="status-label">System Active</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-tab="search-tab">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Semantic Search</span>
+                </button>
+                <button class="menu-item" data-tab="insights-tab">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    <span>Insight Generator</span>
+                </button>
+                <button class="menu-item" data-tab="documents-tab">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span>Document Hub</span>
+                    <span class="badge" id="sidebar-doc-count">0</span>
+                </button>
+                <button class="menu-item" data-tab="settings-tab">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span>Core Config</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="provider-badges">
+                    <div class="provider-badge" id="badge-gemini">
+                        <span class="dot"></span>
+                        <span class="name">Gemini API</span>
+                    </div>
+                    <div class="provider-badge" id="badge-hf">
+                        <span class="dot"></span>
+                        <span class="name">Hugging Face</span>
+                    </div>
+                </div>
+                <div class="footer-meta">
+                    <p>Vector Engine: ChromaDB</p>
+                    <p>Embeddings: local-miniLM</p>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Dashboard Content -->
+        <main class="main-content">
+            
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-title-area">
+                    <h1 id="view-title">Semantic Search</h1>
+                    <p class="view-subtitle" id="view-subtitle">Retrieve context from unstructured files via vector similarity</p>
+                </div>
+                <div class="header-actions">
+                    <div class="theme-toggle-btn" id="theme-toggle">
+                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Panels -->
+            <div class="panel-container">
+                
+                <!-- 1. Semantic Search Panel -->
+                <section class="tab-panel active" id="search-tab">
+                    <div class="search-controls-card glass-card">
+                        <form id="search-form" class="search-bar-form">
+                            <div class="search-input-wrapper">
+                                <svg class="search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                <input type="text" id="search-query" placeholder="Ask anything, e.g. 'What are the main findings in the report?'" required autocomplete="off">
+                                <button type="submit" class="btn btn-primary btn-glow">Search</button>
+                            </div>
+                        </form>
+                        
+                        <div class="search-options">
+                            <div class="option-slider">
+                                <div class="slider-header">
+                                    <label for="search-k">Max Chunks (k)</label>
+                                    <span class="slider-value" id="k-value">4</span>
+                                </div>
+                                <input type="range" id="search-k" min="1" max="10" value="4">
+                            </div>
+                            
+                            <div class="option-slider">
+                                <div class="slider-header">
+                                    <label for="search-threshold">Relevance Threshold</label>
+                                    <span class="slider-value" id="threshold-value">0.00</span>
+                                </div>
+                                <input type="range" id="search-threshold" min="0.0" max="0.9" step="0.05" value="0.0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Search Results -->
+                    <div class="results-container">
+                        <div class="empty-state" id="search-empty-state">
+                            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><path d="M8 11h6"></path><path d="M11 8v6"></path></svg>
+                            <h3>Ready to Retrieve</h3>
+                            <p>Ingest documents in the Document Hub and query them here. We'll search by vector distance.</p>
+                        </div>
+                        
+                        <div class="loader-overlay" id="search-loader">
+                            <div class="spinner-aurora"></div>
+                            <p>Scanning vector indexes...</p>
+                        </div>
+                        
+                        <div class="results-grid" id="search-results-grid">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 2. RAG Insights Panel -->
+                <section class="tab-panel" id="insights-tab">
+                    <div class="grid-layout-2">
+                        
+                        <!-- Input Control Form -->
+                        <div class="glass-card panel-left">
+                            <h2>Ask the Documents</h2>
+                            <p class="panel-desc">Submit a question. We will perform semantic retrieval, aggregate matching snippets, and generate a contextual answer using the LLM.</p>
+                            
+                            <form id="insights-form" class="insights-input-form">
+                                <div class="form-group">
+                                    <label for="insights-query">Your Question</label>
+                                    <textarea id="insights-query" rows="4" placeholder="e.g. 'Summarize the core requirements mentioned in the files'" required></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="insights-provider">LLM Provider</label>
+                                    <div class="custom-select-wrapper">
+                                        <select id="insights-provider">
+                                            <option value="gemini">Google Gemini (Recommended)</option>
+                                            <option value="huggingface">Hugging Face Inference</option>
+                                            <option value="offline">Offline Extractive Engine (No Key)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary btn-block btn-glow btn-large" id="insights-btn">
+                                    <span>Synthesize Insights</span>
+                                    <div class="btn-loader spinner-small hidden"></div>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- AI Answer Output -->
+                        <div class="glass-card panel-right flex-col">
+                            <h2>Synthesized Answer</h2>
+                            <div class="answer-output-wrapper">
+                                <div class="empty-state-side" id="insights-empty-state">
+                                    <svg class="empty-icon-side" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 0 1 7.54 16.59l3.17 3.18a1 1 0 0 1-1.41 1.41l-3.18-3.17A10 10 0 1 1 12 2zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"></path><path d="M9.05 9h5.9M9.05 13h5.9"></path></svg>
+                                    <p>Awaiting prompt synthesis...</p>
+                                </div>
+                                
+                                <div class="loader-overlay hidden" id="insights-loader">
+                                    <div class="spinner-aurora"></div>
+                                    <p id="insights-loader-text">Running semantic retrieval...</p>
+                                </div>
+                                
+                                <div class="answer-content-area hidden" id="insights-content-area">
+                                    <div class="answer-card" id="answer-body-markdown">
+                                        <!-- Generated insight answer text gets injected here -->
+                                    </div>
+                                    
+                                    <!-- Accordion References -->
+                                    <div class="references-accordion">
+                                        <button class="accordion-header" id="toggle-accordion">
+                                            <span>Retrieved Context (Source Chunks)</span>
+                                            <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                        </button>
+                                        <div class="accordion-content hidden" id="accordion-content-body">
+                                            <!-- Chunks injected here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 3. Document Hub Panel -->
+                <section class="tab-panel" id="documents-tab">
+                    <div class="grid-layout-2">
+                        
+                        <!-- Upload and Ingest -->
+                        <div class="glass-card">
+                            <h2>Ingest New Document</h2>
+                            <p class="panel-desc">Drag and drop files or type plain text to slice and embed them into the semantic space.</p>
+                            
+                            <!-- File Upload Area -->
+                            <div class="upload-dropzone" id="file-dropzone">
+                                <input type="file" id="file-input" class="hidden" accept=".pdf,.txt,.md,.py,.json,.js,.css,.html">
+                                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                <h3>Upload Document</h3>
+                                <p>Drag PDF, TXT, or MD here or <span>browse local files</span></p>
+                                <div class="file-info hidden" id="upload-file-info">
+                                    <span class="file-name" id="upload-filename">document.pdf</span>
+                                    <span class="file-size" id="upload-filesize">2.4 MB</span>
+                                </div>
+                            </div>
+                            
+                            <div class="divider"><span>OR</span></div>
+                            
+                            <!-- Text Ingestion -->
+                            <form id="text-ingest-form" class="text-ingest-form">
+                                <div class="form-group">
+                                    <label for="text-doc-title">Document Title / Identifier</label>
+                                    <input type="text" id="text-doc-title" placeholder="e.g. 'company-guidelines.txt'" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="text-doc-content">Unstructured Text Content</label>
+                                    <textarea id="text-doc-content" rows="5" placeholder="Paste unstructured paragraphs here..." required></textarea>
+                                </div>
+                                
+                                <div class="advanced-ingest-toggle" id="advanced-toggle">
+                                    <span>Advanced Indexing Parameters</span>
+                                    <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </div>
+                                
+                                <div class="advanced-ingest-fields hidden" id="advanced-fields">
+                                    <div class="form-row">
+                                        <div class="form-group col-6">
+                                            <label for="chunk-size">Chunk Size</label>
+                                            <input type="number" id="chunk-size" value="500" min="100" max="3000">
+                                        </div>
+                                        <div class="form-group col-6">
+                                            <label for="chunk-overlap">Chunk Overlap</label>
+                                            <input type="number" id="chunk-overlap" value="50" min="0" max="500">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-secondary btn-block" id="ingest-btn">
+                                    <span>Ingest Document</span>
+                                    <div class="btn-loader spinner-small hidden"></div>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- List Ingested Documents -->
+                        <div class="glass-card flex-col">
+                            <h2>Ingested Documents</h2>
+                            <p class="panel-desc">Manage files currently vector-indexed and stored in the database.</p>
+                            
+                            <div class="documents-table-wrapper">
+                                <div class="empty-state-side" id="docs-empty-state">
+                                    <svg class="empty-icon-side" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                                    <p>No documents ingested yet.</p>
+                                </div>
+                                
+                                <table class="documents-table hidden" id="docs-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Filename</th>
+                                            <th>Chunks</th>
+                                            <th>Pages</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="docs-table-body">
+                                        <!-- Injected dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 4. System Settings Panel -->
+                <section class="tab-panel" id="settings-tab">
+                    <div class="glass-card settings-card">
+                        <h2>API Integration & Secrets</h2>
+                        <p class="panel-desc">Configure API tokens dynamically. These keys are kept in the FastAPI server's active session state and are not saved permanently on disk to maintain high security.</p>
+                        
+                        <form id="settings-form" class="settings-form">
+                            <div class="form-group">
+                                <label for="settings-gemini-key">
+                                    <span>Google Gemini API Key</span>
+                                    <a href="https://aistudio.google.com/" target="_blank" class="help-link">Get key from Google AI Studio</a>
+                                </label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="settings-gemini-key" placeholder="Enter GEMINI_API_KEY">
+                                    <button type="button" class="btn-toggle-visibility">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="settings-hf-key">
+                                    <span>Hugging Face Hub Token</span>
+                                    <a href="https://huggingface.co/settings/tokens" target="_blank" class="help-link">Get token from Hugging Face Settings</a>
+                                </label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="settings-hf-key" placeholder="Enter HUGGINGFACEHUB_API_TOKEN">
+                                    <button type="button" class="btn-toggle-visibility">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-glow" id="save-settings-btn">
+                                <span>Save Configurations</span>
+                            </button>
+                        </form>
+                        
+                        <div class="divider"></div>
+                        
+                        <h2>Environment Settings</h2>
+                        <div class="env-info-grid">
+                            <div class="env-info-item">
+                                <span class="label">ChromaDB Directory</span>
+                                <span class="value" id="env-chroma-path">Loading...</span>
+                            </div>
+                            <div class="env-info-item">
+                                <span class="label">Local Embedding Model</span>
+                                <span class="value" id="env-embedding-model">Loading...</span>
+                            </div>
+                            <div class="env-info-item">
+                                <span class="label">Backend Status</span>
+                                <span class="value status-ok">CONNECTED</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+    
+    <!-- Notification System -->
+    <div class="notifications-container" id="notifications-box"></div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>

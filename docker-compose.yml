@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  aura-search:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aura-search:latest
+    container_name: aura-search-container
+    ports:
+      - "8000:8000"
+    environment:
+      - CHROMA_DB_DIR=/app/data/chroma
+      - HOST=0.0.0.0
+      - PORT=8000
+      # Pass API keys if present in host environment, or users can set them in web UI
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - HUGGINGFACEHUB_API_TOKEN=${HUGGINGFACEHUB_API_TOKEN}
+    volumes:
+      # Map the data folder locally to persist Chroma vectors outside the container
+      - ./data:/app/data
+    restart: unless-stopped
